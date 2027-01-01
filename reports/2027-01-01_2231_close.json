@@ -1,0 +1,211 @@
+{
+ "run_at_berlin": "2027-01-01T22:31:38+01:00",
+ "mode": "close",
+ "hits": [
+  {
+   "symbol": "BKR",
+   "setup": "Fruehe Trendwende",
+   "close": 47.83,
+   "date": "2026-12-31",
+   "why": "32% unter 52W-Hoch, SMA20 zurueckeroebert, hoeheres Tief, RSI 55",
+   "stop": 45.02,
+   "target1": 50.64,
+   "target2": 53.44,
+   "rsi": 55.1
+  },
+  {
+   "symbol": "DVN",
+   "setup": "Fruehe Trendwende",
+   "close": 44.02,
+   "date": "2026-12-31",
+   "why": "16% unter 52W-Hoch, SMA20 zurueckeroebert, hoeheres Tief, RSI 55",
+   "stop": 39.41,
+   "target1": 48.63,
+   "target2": 53.24,
+   "rsi": 55.3
+  },
+  {
+   "symbol": "HAL",
+   "setup": "Fruehe Trendwende",
+   "close": 31.12,
+   "date": "2026-12-31",
+   "why": "29% unter 52W-Hoch, SMA20 zurueckeroebert, hoeheres Tief, RSI 55",
+   "stop": 27.91,
+   "target1": 34.33,
+   "target2": 37.54,
+   "rsi": 55.2
+  }
+ ],
+ "market_filter_open": false,
+ "market": {
+  "SPY": {
+   "close": 723.41,
+   "sma50": 735.76,
+   "above_sma50": false
+  },
+  "QQQ": {
+   "close": 662.52,
+   "sma50": 669.08,
+   "above_sma50": false
+  },
+  "DIA": {
+   "close": 494.26,
+   "sma50": 507.55,
+   "above_sma50": false
+  },
+  "RSP": {
+   "close": 213.32,
+   "sma50": 216.58,
+   "above_sma50": false
+  },
+  "VIX": 17.69
+ },
+ "sector_3m_pct": {
+  "XLB": 0.8,
+  "XLC": 3.6,
+  "XLE": 0.1,
+  "XLF": 2.7,
+  "XLI": -1.9,
+  "XLK": -17.6,
+  "XLP": 9.4,
+  "XLRE": 7.4,
+  "XLU": 7.4,
+  "XLV": 8.1,
+  "XLY": 7.4
+ },
+ "errors": 5,
+ "watchlist": [
+  {
+   "invalidation_below": 96.94,
+   "signal_above": 110.16,
+   "symbol": "RBRK",
+   "close": 167.97,
+   "date": "2026-12-31",
+   "status": "SIGNAL (Schluss ueber Marke)"
+  },
+  {
+   "invalidation_below": 11.95,
+   "signal_above": 13.45,
+   "symbol": "SOFI",
+   "close": 12.65,
+   "date": "2026-12-31",
+   "status": "offen"
+  },
+  {
+   "invalidation_below": 73.52,
+   "signal_above": 91.5,
+   "symbol": "NBIS",
+   "close": 85.94,
+   "date": "2026-12-31",
+   "status": "offen"
+  },
+  {
+   "invalidation_below": 11.34,
+   "signal_above": 14.02,
+   "symbol": "IREN",
+   "close": 12.63,
+   "date": "2026-12-31",
+   "status": "offen"
+  },
+  {
+   "invalidation_below": 83.31,
+   "signal_above": 87.0,
+   "symbol": "IR",
+   "close": 82.15,
+   "date": "2026-12-31",
+   "status": "INVALIDIERT (Schluss unter Marke)"
+  },
+  {
+   "invalidation_below": 119.11,
+   "signal_above": 140.0,
+   "symbol": "NVDA",
+   "close": 134.85,
+   "date": "2026-12-31",
+   "status": "offen"
+  },
+  {
+   "invalidation_below": 149.14,
+   "signal_above": 175.17,
+   "symbol": "MRVL",
+   "close": 155.54,
+   "date": "2026-12-31",
+   "status": "offen"
+  },
+  {
+   "invalidation_below": 583.78,
+   "signal_above": 700.86,
+   "symbol": "LITE",
+   "close": 605.44,
+   "date": "2026-12-31",
+   "status": "offen"
+  },
+  {
+   "invalidation_below": 43.65,
+   "signal_above": 52.87,
+   "symbol": "AEHR",
+   "close": 44.49,
+   "date": "2026-12-31",
+   "status": "offen"
+  },
+  {
+   "invalidation_below": 5.24,
+   "signal_above": 6.4,
+   "symbol": "OSS",
+   "close": 5.79,
+   "date": "2026-12-31",
+   "status": "offen"
+  },
+  {
+   "invalidation_below": null,
+   "signal_above": null,
+   "symbol": "BIIB",
+   "close": 302.69,
+   "date": "2026-12-31",
+   "status": "offen"
+  },
+  {
+   "invalidation_below": 1024.0,
+   "signal_above": 1037.85,
+   "symbol": "REGN",
+   "close": 1026.73,
+   "date": "2026-12-31",
+   "status": "offen"
+  }
+ ],
+ "actionable": [
+  {
+   "symbol": "BKR",
+   "setup": "Fruehe Trendwende",
+   "close": 47.83,
+   "date": "2026-12-31",
+   "why": "32% unter 52W-Hoch, SMA20 zurueckeroebert, hoeheres Tief, RSI 55",
+   "stop": 45.02,
+   "target1": 50.64,
+   "target2": 53.44,
+   "rsi": 55.1
+  },
+  {
+   "symbol": "DVN",
+   "setup": "Fruehe Trendwende",
+   "close": 44.02,
+   "date": "2026-12-31",
+   "why": "16% unter 52W-Hoch, SMA20 zurueckeroebert, hoeheres Tief, RSI 55",
+   "stop": 39.41,
+   "target1": 48.63,
+   "target2": 53.24,
+   "rsi": 55.3
+  },
+  {
+   "symbol": "HAL",
+   "setup": "Fruehe Trendwende",
+   "close": 31.12,
+   "date": "2026-12-31",
+   "why": "29% unter 52W-Hoch, SMA20 zurueckeroebert, hoeheres Tief, RSI 55",
+   "stop": 27.91,
+   "target1": 34.33,
+   "target2": 37.54,
+   "rsi": 55.2
+  }
+ ],
+ "new_actionable": []
+}

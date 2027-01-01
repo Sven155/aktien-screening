@@ -1,6 +1,6 @@
 {
- "run_at_berlin": "2027-01-01T15:52:51+01:00",
- "mode": "us",
+ "run_at_berlin": "2027-01-01T22:31:38+01:00",
+ "mode": "close",
  "hits": [
   {
    "symbol": "BKR",
@@ -207,39 +207,5 @@
    "rsi": 55.2
   }
  ],
- "new_actionable": [
-  {
-   "symbol": "BKR",
-   "setup": "Fruehe Trendwende",
-   "close": 47.83,
-   "date": "2026-12-31",
-   "why": "32% unter 52W-Hoch, SMA20 zurueckeroebert, hoeheres Tief, RSI 55",
-   "stop": 45.02,
-   "target1": 50.64,
-   "target2": 53.44,
-   "rsi": 55.1
-  },
-  {
-   "symbol": "DVN",
-   "setup": "Fruehe Trendwende",
-   "close": 44.02,
-   "date": "2026-12-31",
-   "why": "16% unter 52W-Hoch, SMA20 zurueckeroebert, hoeheres Tief, RSI 55",
-   "stop": 39.41,
-   "target1": 48.63,
-   "target2": 53.24,
-   "rsi": 55.3
-  },
-  {
-   "symbol": "HAL",
-   "setup": "Fruehe Trendwende",
-   "close": 31.12,
-   "date": "2026-12-31",
-   "why": "29% unter 52W-Hoch, SMA20 zurueckeroebert, hoeheres Tief, RSI 55",
-   "stop": 27.91,
-   "target1": 34.33,
-   "target2": 37.54,
-   "rsi": 55.2
-  }
- ]
+ "new_actionable": []
 }
