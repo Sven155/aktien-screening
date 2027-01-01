@@ -1,0 +1,51 @@
+name: Aktien-Screening
+
+on:
+  schedule:
+    - cron: "*/10 7-21 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Modus"
+        type: choice
+        options: [auto, us, dax, close]
+        default: auto
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: screening
+  cancel-in-progress: false
+
+jobs:
+  screening:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Screening ausfuehren
+        run: python3 screener.py --mode "${{ inputs.mode || 'auto' }}"
+      - name: Bericht und Status committen
+        run: |
+          git config user.name "screening-bot"
+          git config user.email "actions@github.com"
+          git add reports state.json || true
+          if git diff --cached --quiet; then
+            echo "Keine Aenderungen."
+          else
+            git commit -m "Screening $(date -u +%F' '%H:%M) UTC"
+            git push
+          fi
+      - name: Issue bei neuen Treffern erstellen
+        if: hashFiles('reports/alert.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "Screening-Treffer $(date +%d.%m.%Y' '%H:%M)" \
+            --body-file reports/alert.md
