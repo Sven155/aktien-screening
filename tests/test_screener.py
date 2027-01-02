@@ -29,3 +29,27 @@ def test_early_trend_reversal():
 def test_indicators():
     assert sma([1, 2, 3, 4], 2) == 3.5
     assert rsi(list(range(1, 30))) == 100.0
+
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from screener import modes_for
+
+def _berlin(day, hh, mm):
+    return datetime(2027, 1, day, hh, mm, tzinfo=ZoneInfo("Europe/Berlin"))
+
+def test_modes_overlap_dax_us():
+    # Montag 04.01.2027: nachmittags muessen DAX und US beide laufen
+    assert modes_for(_berlin(4, 9, 0)) == ["dax"]
+    assert modes_for(_berlin(4, 15, 30)) == ["dax", "us"]
+    assert modes_for(_berlin(4, 17, 30)) == ["dax", "us"]
+    assert modes_for(_berlin(4, 17, 40)) == ["us"]
+    assert modes_for(_berlin(4, 21, 50)) == ["us"]
+
+def test_modes_close_run():
+    assert modes_for(_berlin(4, 22, 0)) == []
+    assert modes_for(_berlin(4, 22, 10)) == ["close"]
+    assert modes_for(_berlin(4, 22, 40)) == ["close"]
+    assert modes_for(_berlin(4, 22, 50)) == []
+
+def test_modes_weekend():
+    assert modes_for(_berlin(2, 16, 0)) == []  # Samstag

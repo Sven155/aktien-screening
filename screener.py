@@ -159,22 +159,23 @@ def watchlist_check():
 def in_window(now, start, end):
     return start <= now.strftime("%H:%M") <= end
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--mode", choices=["auto", "us", "dax", "close"], default="auto")
-    ap.add_argument("--limit", type=int, default=0, help="nur erste N US-Titel (Test)")
-    ap.add_argument("--force", action="store_true", help="Zeitfenster ignorieren")
-    args = ap.parse_args()
-    now = datetime.now(BERLIN)
-    mode = args.mode
-    if mode == "auto":
-        if now.weekday() >= 5: print("Wochenende, kein Lauf."); return
-        if in_window(now, "09:00", "17:30"): mode = "dax"
-        elif in_window(now, "15:30", "22:00"): mode = "us"
-        elif in_window(now, "22:00", "22:40"): mode = "close"
-        else: print(f"Ausserhalb der Handelszeiten ({now:%H:%M} Berlin), kein Lauf."); return
-    elif not args.force and now.weekday() >= 5:
-        print("Wochenende, kein Lauf."); return
+def modes_for(now):
+    """Alle aktiven Modi zur Berliner Zeit.
+
+    DAX (09:00-17:30) und US (15:30-22:00) ueberlappen nachmittags,
+    deshalb eine Liste statt eines einzelnen Modus. Der Schlusslauf
+    laeuft erst ab 22:05, damit die US-Tageskerze abgeschlossen ist.
+    """
+    if now.weekday() >= 5:
+        return []
+    modes = []
+    if in_window(now, "09:00", "17:30"): modes.append("dax")
+    if in_window(now, "15:30", "21:59"): modes.append("us")
+    if in_window(now, "22:05", "22:40"): modes.append("close")
+    return modes
+
+def run_mode(mode, args, now):
+    """Ein Screening-Lauf; gibt (Bericht, neue Treffer) zurueck."""
 
     result = {"run_at_berlin": now.isoformat(timespec="seconds"), "mode": mode, "hits": []}
     if mode in ("us", "close"):
@@ -248,14 +249,40 @@ def main():
     with open(os.path.join(ROOT, "reports", f"{stamp}_{mode}.md"), "w") as f: f.write(report)
     with open(os.path.join(ROOT, "reports", "latest.md"), "w") as f: f.write(report)
     print(report)
-    # Signal fuer die GitHub-Action: Issue nur bei neuen, handelbaren Treffern
-    if new:
-        with open(os.path.join(ROOT, "reports", "alert.md"), "w") as f:
-            f.write(report + "\n\nNeue Treffer: " +
-                    ", ".join(f'{h["setup"]} {h["symbol"]}' for h in new))
-        print(f"\nALERT: {len(new)} neue handelbare Treffer")
-    elif os.path.exists(os.path.join(ROOT, "reports", "alert.md")):
-        os.remove(os.path.join(ROOT, "reports", "alert.md"))
+    return report, new
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--mode", choices=["auto", "us", "dax", "close"], default="auto")
+    ap.add_argument("--limit", type=int, default=0, help="nur erste N US-Titel (Test)")
+    ap.add_argument("--force", action="store_true", help="Zeitfenster ignorieren")
+    args = ap.parse_args()
+    now = datetime.now(BERLIN)
+    if args.mode == "auto":
+        modes = modes_for(now)
+        if not modes:
+            print(f"Ausserhalb der Handelszeiten ({now:%H:%M} Berlin), kein Lauf."); return
+    elif not args.force and now.weekday() >= 5:
+        print("Wochenende, kein Lauf."); return
+    else:
+        modes = [args.mode]
+    # Signal fuer die GitHub-Action: Issue nur bei neuen, handelbaren
+    # Treffern; bei mehreren Modi (DAX+US-Ueberlappung) gesammelt,
+    # damit ein Modus ohne Treffer den Alert des anderen nicht loescht.
+    os.makedirs(os.path.join(ROOT, "reports"), exist_ok=True)
+    alert_path = os.path.join(ROOT, "reports", "alert.md")
+    if os.path.exists(alert_path):
+        os.remove(alert_path)
+    alerts = []
+    for mode in modes:
+        report, new = run_mode(mode, args, now)
+        if new:
+            alerts.append(report + "\n\nNeue Treffer: " +
+                          ", ".join(f'{h["setup"]} {h["symbol"]}' for h in new))
+    if alerts:
+        with open(alert_path, "w") as f:
+            f.write("\n\n---\n\n".join(alerts))
+        print(f"\nALERT: neue handelbare Treffer in {len(alerts)} Modus/Modi")
 
 if __name__ == "__main__":
     main()
